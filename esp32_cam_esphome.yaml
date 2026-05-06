@@ -1,0 +1,65 @@
+esphome:
+  name: esp32-cam
+  friendly_name: "ESP32-CAM"
+
+esp32:
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
+  framework:
+    type: arduino
+
+wifi:
+  ssid: "mi5"
+  password: "deprestonite"
+  ap:
+    ssid: "ESP32-CAM Fallback"
+    password: "12345678"
+
+captive_portal:
+
+logger:
+
+api:
+  encryption:
+    key: "/74plR47QFrzzJt64EnjNJqYK09i/VNYf5+RoEhxgMg="
+
+ota:
+  - platform: esphome
+    password: "esphome"
+
+psram:
+
+# Camera configuration
+esp32_camera:
+  name: "ESP32 Camera"
+  external_clock:
+    pin: GPIO0
+    frequency: 20MHz
+  i2c_pins:
+    sda: GPIO26
+    scl: GPIO27
+  data_pins: [GPIO5, GPIO18, GPIO19, GPIO21, GPIO36, GPIO39, GPIO34, GPIO35]
+  vsync_pin: GPIO25
+  href_pin: GPIO23
+  pixel_clock_pin: GPIO22
+  power_down_pin: GPIO32
+  reset_pin: GPIO15
+  resolution: 640x480
+  jpeg_quality: 10
+  contrast: 0
+  saturation: 0
+  brightness: 0
+  vertical_flip: true
+  horizontal_mirror: true
+
+# Web server for camera streaming
+web_server:
+  port: 80
+
+sensor:
+  - platform: internal_temperature
+    name: "ESP32 Temperature"
+
+binary_sensor:
+  - platform: status
+    name: "ESP32-CAM Status"

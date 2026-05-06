@@ -1,0 +1,13 @@
+# ESPHome secrets - never commit
+secrets.yaml
+
+# ESPHome build cache
+.esphome/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
